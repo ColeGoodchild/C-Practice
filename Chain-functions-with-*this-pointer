@@ -1,0 +1,39 @@
+#include <iostream>
+
+class Calc
+{
+private:
+    int m_value{};
+
+public:
+    Calc& add(int value) { m_value += value; return *this; }
+    Calc& sub(int value) { m_value -= value; return *this; }
+    Calc& mult(int value) { m_value *= value; return *this; }
+
+    int getValue() const { return m_value; }
+
+    void reset() { *this = {}; }
+};
+
+int main()
+{
+    Calc calc;
+    calc.add(5).sub(3).mult(4); // method chaining
+
+    std::cout << calc.getValue() << '\n'; // prints 8
+
+    calc.reset(); // resetting class calc back to its original state of 0
+
+    std::cout << calc.getValue() << '\n'; // prints 0
+
+    return 0;
+}
+
+// Let’s take a closer look at how this works.
+
+/* First, calc.add(5) is called, which adds 5 to m_value. add() then returns
+ a reference to *this, which is a reference to implicit object calc, so 
+ calc will be the object used in the subsequent evaluation. Next calc.sub(3)
+  evaluates, which subtracts 3 from m_value and again returns calc. Finally,
+   calc.mult(4) multiplies m_value by 4 and returns calc, which isn’t used further, and is thus ignored.
+*/
